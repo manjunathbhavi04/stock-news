@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: stock-news
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: aabrakadaabra99@gmail.com
+    password: ${GMAIL_APP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}
+    model: gemini-1.5-flash
+    url: https://generativelanguage.googleapis.com/v1beta/models
+
+marketaux:
+  api:
+    key: ${API_KEY}
+
+portfolio:
+  symbols: TSLA,AAPL,MSFT

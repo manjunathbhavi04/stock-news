@@ -1,0 +1,2 @@
+This is a test attachment.
+Stock news pipeline is working.
