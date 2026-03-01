@@ -6,7 +6,7 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: aabrakadaabra99@gmail.com
-    password: ${GMAIL_APP_PASSWORD}
+    password: ${GMAIL_APP_PASSWORD:}
     properties:
       mail:
         smtp:
@@ -16,13 +16,21 @@ spring:
 
 gemini:
   api:
-    key: ${GEMINI_API_KEY}
-    model: gemini-1.5-flash
+    key: ${GEMINI_API_KEY:}
+    model: gemini-3-flash-preview
     url: https://generativelanguage.googleapis.com/v1beta/models
+    max-retries: 3
+    retry-backoff-ms: 5000
 
 marketaux:
   api:
-    key: ${API_KEY}
+    key: ${API_KEY:}
+    limit: 3
 
 portfolio:
-  symbols: TSLA,AAPL,MSFT
+  symbols: AAPL,MSFT,RS,VASWANI
+  cron: "0 0 18 * * *"
+  zone: America/New_York
+  report:
+    recipient: ${REPORT_RECIPIENT:${spring.mail.username}}
+    subject-prefix: Daily Portfolio Stock News

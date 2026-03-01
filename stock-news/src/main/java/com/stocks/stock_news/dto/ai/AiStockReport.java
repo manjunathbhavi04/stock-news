@@ -1,5 +1,7 @@
 package com.stocks.stock_news.dto.ai;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,19 +14,26 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AiStockReport{
     private String company;
     private String industry;
 
-    private List<ArticleAnalysis> article_analysis;
+    @JsonProperty("article_analysis")
+    private List<ArticleAnalysis> articleAnalysis;
 
-    private String overall_sentiment_assessment;
+    @JsonProperty("overall_sentiment_assessment")
+    private String overallSentimentAssessment;
 
-    private List<String> key_positive_signals;
+    @JsonProperty("key_positive_signals")
+    private List<String> keyPositiveSignals;
 
-    private List<String> key_risks;
+    @JsonProperty("key_risks")
+    private List<String> keyRisks;
 
-    private String investment_outlook;
+    @JsonProperty("investment_outlook")
+    private String investmentOutlook;
 
-    private String confidence_level;
+    @JsonProperty("confidence_level")
+    private String confidenceLevel;
 }

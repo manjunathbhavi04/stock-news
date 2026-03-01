@@ -4,8 +4,9 @@ import com.stocks.stock_news.dto.response.MarketAuxResponse;
 import com.stocks.stock_news.service.StockNewsService;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-import java.util.List;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 
 @RestController
 @RequestMapping("/news")
@@ -18,7 +19,13 @@ public class StockNewsController {
     }
 
     @GetMapping
-    public MarketAuxResponse getNews(@RequestParam String symbols) {
-        return stockNewsService.retrievePortfolioNews(symbols, "2026-02-28");
+    public MarketAuxResponse getNews(@RequestParam String symbols,
+                                     @RequestParam(required = false) String publishedAt) {
+        String defaultWindowStart = OffsetDateTime.now(ZoneOffset.UTC)
+                .minusDays(1)
+                .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+
+        return stockNewsService.retrievePortfolioNews(symbols,
+                publishedAt == null || publishedAt.isBlank() ? defaultWindowStart : publishedAt);
     }
 }

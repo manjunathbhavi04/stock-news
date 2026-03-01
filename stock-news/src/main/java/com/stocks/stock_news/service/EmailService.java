@@ -1,6 +1,7 @@
 package com.stocks.stock_news.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -15,10 +16,14 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
+    @Value("${spring.mail.username}")
+    private String fromEmail;
+
     public void sendSimpleEmail(String to, String subject, String body) {
 
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
+        message.setFrom(fromEmail);
         message.setSubject(subject);
         message.setText(body);
 
@@ -39,6 +44,7 @@ public class EmailService {
                 new MimeMessageHelper(message, true); // true = multipart
 
         helper.setTo(to);
+        helper.setFrom(fromEmail);
         helper.setSubject(subject);
         helper.setText(body);
 

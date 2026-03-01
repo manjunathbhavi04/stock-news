@@ -2,6 +2,7 @@ package com.stocks.stock_news.controller;
 
 import com.stocks.stock_news.service.EmailService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,11 +16,14 @@ public class TestController {
 
     private final EmailService emailService;
 
+    @Value("${portfolio.report.recipient:${spring.mail.username}}")
+    private String recipient;
+
     @GetMapping("/test-mail")
     public String testMail() {
 
         emailService.sendSimpleEmail(
-                "aabrakadaabra99@gmail.com",
+                recipient,
                 "Stock News Test Email",
                 "If you are reading this, email integration works."
         );
@@ -33,7 +37,7 @@ public class TestController {
         File file = new File("test-report.txt");
 
         emailService.sendEmailWithAttachment(
-                "aabrakadaabra99@gmail.com",
+                recipient,
                 "Stock News Attachment Test",
                 "This email contains an attachment.",
                 file
